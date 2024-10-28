@@ -25,6 +25,10 @@
         vivado = pkgs.callPackage ./pkgs/xilinx/vivado/fhs-package.nix { inherit myLib; };
         vivado-udev-rules = pkgs.callPackage ./pkgs/xilinx/vivado/udev.nix {};
 
+        vitis-shell = pkgs.callPackage ./pkgs/xilinx/vitis/fhs-shell.nix { inherit myLib; };
+        vitis = pkgs.callPackage ./pkgs/xilinx/vitis/fhs-package.nix { inherit myLib; };
+        vitis-udev-rules = pkgs.callPackage ./pkgs/xilinx/vitis/udev.nix {};
+
         ise-shell = pkgs.callPackage ./pkgs/xilinx/ise/fhs-shell.nix {
           inherit myLib;
           ise-usb-driver = self.packages.${system}.ise-usb-driver;

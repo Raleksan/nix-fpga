@@ -1,5 +1,6 @@
 {
   targetPkgs = pkgs: with pkgs; [
+    bash
     gnumake
     coreutils
     stdenv.cc.cc
@@ -20,6 +21,7 @@
     glibc.dev
     fontconfig
     liberation_ttf
+    lsb-release
 
     # Xilinx ISE
     glib
@@ -37,5 +39,29 @@
     xorg.libXrandr
     xorg.libSM
     xorg.libICE
+
+    # to compile some xilinx examples
+    opencl-clhpp
+    ocl-icd
+    opencl-headers
+
+    # Vitis
+    python3
+    swt
+    (pkgs.runCommandLocal "swt-4" {} ''
+      mkdir -p $out/lib
+      ln -s ${swt}/lib/libswt-pi-gtk-4527.so $out/lib/libswt-pi4-gtk.so
+    '')
+    gtk3
+    jdk21
+    xorg.xlsclients
+
+    # Debug
+    strace
+
+    # "arch" is needed for vitis
+    toybox
+    unzip
+    (lib.hiPrio gcc)
   ];
 }
